@@ -1,0 +1,95 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>
+        My Study Tracker
+    </h1>
+    <form action="" id="user-log">
+
+        <input type="date" name="date" id="date"><br>
+
+        <select name="subject_id" id="subject-select">
+            <option value="">please choose a subject</option>
+            <option value="1">Data Engineering</option>
+            <option value="2">Math-Algebra</option>
+            <option value="3">Physics</option>
+        </select><br>
+
+        <input type="text" name="topic_studied" placeholder="enter topic studied" id="topic-studied"><br>
+
+        <input type="number" name="mins_spent" placeholder="enter minutes spent" id="mins-spent"><br>
+
+        <input type="text" name="concept_still_unclear" id="doubts" placeholder="enter unclear concepts"><br>
+    </form>
+    <br>
+
+    <button onclick="saveLog(event)">Save</button>
+
+    <button onclick="loadLogs()">
+        Load My Logs
+    </button>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Date</th>
+                <th>Topic Studied</th>
+                <th>Review / Doubts</th>
+                <th>Hours</th>
+            </tr>
+        <tbody id="log-body"></tbody>
+        </thead>
+    </table>
+
+</body>
+<script>
+    async function loadLogs() {
+        const response = await fetch("http://127.0.0.1:8000/logs");
+        const data = await response.json();
+        document.getElementById("log-body").innerHTML = "";
+        for (let row of data) {
+            document.getElementById("log-body").innerHTML += `
+            <tr>
+                <td>${row[0]}</td>
+                <td>${row[1]}</td>
+                <td>${row[2]}</td>
+                <td>${row[3]}</td>
+                <td>${row[4] ?? ""}</td>
+                <td>${row[5]}</td>
+            </tr>`;
+        }
+    }
+
+    const form = document.getElementById("user-log");
+
+    async function saveLog(event) {
+        event.preventDefault();
+
+        const logData = new FormData(form);
+        const data = Object.fromEntries(logData);
+        try {
+            const response = await fetch("http://127.0.0.1:8000/logs", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            });
+
+            if (!response.ok) throw new Error('Network response was not ok')
+        } catch (error) {
+            console.error('Error Saving Log:', error);
+        }
+    }
+
+</script>
+
+</html>

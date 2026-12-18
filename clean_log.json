@@ -1,0 +1,8 @@
+[
+	{"id":1,"name":"Data Engineering","date":"2026-12-02","topic_studied":"Learned Data Modeling and JOINs","review":" Inner JOIN","hrs_decimal":2.0},
+	{"id":2,"name":"Math-Algebra","date":"2026-12-04","topic_studied":"Graphed systems of Linear Inequalities","review":null,"hrs_decimal":0.8},
+	{"id":4,"name":"Italian","date":"2026-11-24","topic_studied":"5 Cognates","review":null,"hrs_decimal":0.5},
+	{"id":3,"name":"Physics","date":"2026-12-03","topic_studied":"Learned Newton's Law of Gravitation","review":"what is g, how does it impact Gravitational force?","hrs_decimal":0.5},
+	{"id":1,"name":"Data Engineering","date":"2026-12-09","topic_studied":"Built CSV Star Schema and LEFT JOIN Pipeline","review":null,"hrs_decimal":1.1},
+	{"id":1,"name":"Data Engineering","date":"2026-12-11","topic_studied":"Built ETL Pipeline and Exported JSON with COPY TO","review":"how to connect Python backend to CSV?","hrs_decimal":1.0}
+]
